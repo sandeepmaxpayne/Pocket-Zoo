@@ -4,6 +4,9 @@ import 'screens/home_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Cap Flutter decoded bitmap cache to stay well under Play P90 memory limits
+  PaintingBinding.instance.imageCache.maximumSize = 48;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 16 << 20; // 16 MB
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -16,8 +19,39 @@ void main() {
   runApp(const PocketZooApp());
 }
 
-class PocketZooApp extends StatelessWidget {
+class PocketZooApp extends StatefulWidget {
   const PocketZooApp({super.key});
+
+  @override
+  State<PocketZooApp> createState() => _PocketZooAppState();
+}
+
+class _PocketZooAppState extends State<PocketZooApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didHaveMemoryPressure() {
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      PaintingBinding.instance.imageCache.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
