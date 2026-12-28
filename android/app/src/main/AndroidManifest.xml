@@ -1,5 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- 100% offline wildlife field guide: requires zero dangerous permissions and zero INTERNET access -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:label="Pocket Zoo"
         android:name="${applicationName}"

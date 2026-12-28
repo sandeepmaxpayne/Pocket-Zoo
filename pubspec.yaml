@@ -1,8 +1,8 @@
 name: pocket_zoo
-description: "Pocket Zoo — Offline wildlife field guide featuring 36+ diverse animal species, habitats, conservation statuses, quizzes, and comparisons."
+description: "Pocket Zoo — Offline wildlife encyclopedia featuring 300 species across 9 taxonomic groups (incl. 50 weekly Monday mystery reveals), 120 quizzes, Habitat Atlas, Science Lab, Wordbook, and offline voice pronunciation."
 publish_to: "none"
 
-version: 3.0.0+5001
+version: 3.1.0+5002
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

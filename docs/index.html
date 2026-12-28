@@ -118,24 +118,27 @@
 
     <h2>2. Data Access, Collection, Use, and Sharing</h2>
     <p>
-      Pocket Zoo is designed to operate completely offline. All 36 animal species profiles, conservation statuses,
-      comparisons, and quiz questions are bundled directly inside the application.
+      Pocket Zoo is designed to operate completely offline. All 300 animal species profiles (including 50 weekly Monday reveal species), 120 quiz questions,
+      9 habitats, 12 adaptation explainers, 16 myth-busters, 84 glossary terms, and comparisons are bundled directly inside the application.
     </p>
     <ul>
       <li><strong>Personal data accessed or collected:</strong> None. Pocket Zoo does not request your name, email address, phone number, account login, location, camera, microphone, contacts, photos, or files.</li>
       <li><strong>Sensitive user data accessed or collected:</strong> None.</li>
       <li><strong>Device identifiers &amp; analytics:</strong> None. We do not collect IP addresses, Android Advertising ID, cookies, crash telemetry, or usage analytics.</li>
       <li><strong>Internet &amp; permissions:</strong> Pocket Zoo does <strong>not</strong> request the Android <code>INTERNET</code> permission or any runtime/dangerous permissions.</li>
+      <li><strong>Voice pronunciation (Text-to-Speech):</strong> Optional name pronunciation and read-aloud use Android’s built-in on-device Text-to-Speech service locally. No audio is recorded, stored, or transmitted by Pocket Zoo.</li>
       <li><strong>Data sharing &amp; third parties:</strong> None. We do not share, sell, rent, or transfer any data to any third party, advertiser, or analytics provider. The app contains no ads and no third-party tracking SDKs.</li>
     </ul>
 
     <h2>3. Local On-Device Storage</h2>
     <p>
-      To improve your offline experience, Pocket Zoo stores only two non-personal app preferences exclusively on your own device using Android's standard sandboxed <code>SharedPreferences</code>:
+      To improve your offline experience, Pocket Zoo stores only non-personal app preferences exclusively on your own device using Android's standard sandboxed <code>SharedPreferences</code>:
     </p>
     <ul>
-      <li><strong>Field Journal bookmarks:</strong> The list of species IDs you choose to bookmark.</li>
-      <li><strong>Quiz best score:</strong> A single integer representing your highest score in the offline Field Ranger Quiz.</li>
+      <li><strong>Field Journal bookmarks &amp; discovered species:</strong> Lists of species IDs you bookmark or open locally.</li>
+      <li><strong>Weekly Monday reveal progress:</strong> Start week date, unlocked count (1–50), and whether the completion celebration has been shown.</li>
+      <li><strong>Quiz progress:</strong> Your best score, rounds played, streak count, and recent/missed question IDs for the offline 8-question quizzes.</li>
+      <li><strong>Reading &amp; voice preferences:</strong> Local toggles for voice read-aloud, speech speed, default Quick/Deep reading view, and larger text.</li>
     </ul>
     <p>
       These preferences never leave your device and are completely inaccessible to the developer and other apps.
@@ -144,14 +147,14 @@
     <h2>4. Data Security &amp; Handling</h2>
     <p>
       Because Pocket Zoo performs no network requests and collects no personal or sensitive user data on external servers,
-      there is no remote data transmission or server-side database. The two local preferences described above are protected by
+      there is no remote data transmission or server-side database. The local preferences described above are protected by
       Android's built-in application sandbox. Release builds are compiled with Android code shrinking and obfuscation (R8).
     </p>
 
     <h2>5. Data Retention and Deletion Policy</h2>
     <ul>
       <li><strong>Server-side data:</strong> We retain <strong>zero</strong> user data on any server, so there is no remote data to delete.</li>
-      <li><strong>On-device data:</strong> Local bookmarks and your quiz best score remain solely on your device until you choose to delete them.</li>
+      <li><strong>On-device data:</strong> Local bookmarks, discovered progress, quiz stats, and settings remain solely on your device until you choose to delete them.</li>
       <li><strong>How to delete all app data:</strong> Open Android <strong>Settings → Apps → Pocket Zoo → Storage &amp; cache → Clear storage</strong>, or uninstall the app. This permanently erases all local preferences immediately.</li>
     </ul>
 

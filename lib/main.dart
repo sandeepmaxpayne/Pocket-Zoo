@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screens/home_screen.dart';
+import 'services/local_storage.dart';
+import 'services/voice_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +30,24 @@ class PocketZooApp extends StatefulWidget {
 
 class _PocketZooAppState extends State<PocketZooApp>
     with WidgetsBindingObserver {
+  bool _largeText = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _loadTextScale();
+  }
+
+  Future<void> _loadTextScale() async {
+    final settings = await LocalStorageService.instance.getSettings();
+    if (!mounted) return;
+    setState(() => _largeText = settings.largeText);
   }
 
   @override
   void dispose() {
+    VoiceService.instance.stop();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -49,6 +61,7 @@ class _PocketZooAppState extends State<PocketZooApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      VoiceService.instance.stop();
       PaintingBinding.instance.imageCache.clear();
     }
   }
@@ -79,7 +92,18 @@ class _PocketZooAppState extends State<PocketZooApp>
           foregroundColor: Colors.white,
         ),
       ),
-      home: const HomeScreen(),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        final scaler = _largeText ? const TextScaler.linear(1.14) : mq.textScaler;
+        return MediaQuery(
+          data: mq.copyWith(textScaler: scaler),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
+      home: HomeScreen(
+        largeText: _largeText,
+        onLargeTextChanged: (v) => setState(() => _largeText = v),
+      ),
     );
   }
 }

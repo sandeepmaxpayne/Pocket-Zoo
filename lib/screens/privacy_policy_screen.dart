@@ -49,11 +49,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
             '• Personal & sensitive user data collected: None.\n'
             '• Device identifiers, IP addresses, or analytics: None.\n'
             '• Permissions: Zero runtime permissions and no INTERNET permission.\n'
-            '• Third-party sharing or ads: None. All 36 species profiles and quiz questions are bundled offline.',
+            '• Third-party sharing or ads: None. All 300 species profiles (including 50 weekly Monday reveal species), 120 quiz questions, 9 habitats, and 84 glossary terms are bundled offline.\n'
+            '• Voice Pronunciation: Uses Android’s built-in on-device Text-to-Speech engine locally—no audio is recorded or transmitted.',
           ),
           _section(
             'Local On-Device Storage & Security',
-            'Only your Field Journal bookmarks and best quiz score are stored locally inside '
+            'Only your Field Journal bookmarks, discovered species progress, weekly Monday reveal progress, quiz stats, and reading/voice preferences are stored locally inside '
             'Android’s sandboxed SharedPreferences. This data never leaves your device.',
           ),
           _section(
