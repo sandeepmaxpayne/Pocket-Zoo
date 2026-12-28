@@ -1,7 +1,7 @@
 # Privacy Policy — Pocket Zoo
 
 **App Name:** Pocket Zoo
-**Package Name:** `com.appruloft.pokemon_data_app`
+**Package Name:** `com.appruloft.pocket_zoo`
 **Developer / Entity:** Sandeep Dutta (AppRuLoft)
 **Effective Date:** December 28, 2026
 **Last Updated:** December 28, 2026

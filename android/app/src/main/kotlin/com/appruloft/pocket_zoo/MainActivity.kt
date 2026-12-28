@@ -1,4 +1,4 @@
-package com.appruloft.pokemon_data_app
+package com.appruloft.pocket_zoo
 
 import android.content.Context
 import android.os.Bundle
@@ -9,7 +9,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     companion object {
-        private const val CHANNEL = "com.appruloft.pokemon_data_app/storage"
+        private const val CHANNEL = "com.appruloft.pocket_zoo/storage"
         private const val PREFS_NAME = "pocket_zoo_prefs"
         private const val KEY_FAVORITES = "favorite_species"
         private const val KEY_HIGH_SCORE = "quiz_high_score"

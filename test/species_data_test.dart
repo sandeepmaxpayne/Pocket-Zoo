@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pokemon_data_app/data/species_data.dart';
-import 'package:pokemon_data_app/models/species.dart';
+import 'package:pocket_zoo/data/species_data.dart';
+import 'package:pocket_zoo/models/species.dart';
 
 void main() {
   test('Pocket Zoo dataset contains 36 unique species across all 7 categories', () {

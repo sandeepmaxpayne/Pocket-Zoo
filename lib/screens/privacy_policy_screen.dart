@@ -40,7 +40,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           _section(
             'App & Developer Entity',
             'App Name: Pocket Zoo\n'
-            'Package Name: com.appruloft.pokemon_data_app\n'
+            'Package Name: com.appruloft.pocket_zoo\n'
             'Developer / Entity: Sandeep Dutta (AppRuLoft)\n'
             'Last Updated: December 28, 2026',
           ),

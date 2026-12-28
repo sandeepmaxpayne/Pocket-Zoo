@@ -15,7 +15,7 @@ if (hasReleaseKeystore) {
 }
 
 android {
-    namespace = "com.appruloft.pokemon_data_app"
+    namespace = "com.appruloft.pocket_zoo"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -25,7 +25,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.appruloft.pokemon_data_app"
+        applicationId = "com.appruloft.pocket_zoo"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

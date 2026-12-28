@@ -1,4 +1,4 @@
-# Pocket Zoo (`com.appruloft.pokemon_data_app`)
+# Pocket Zoo (`com.appruloft.pocket_zoo`)
 
 Modern **Botanical Emerald Field Guide** rebuilt for **Flutter 3.50 / Dart 3 / Android 16 (API 36)** with **zero third-party native plugin dependencies** and **100% offline, family-friendly wildlife exploration**.
 

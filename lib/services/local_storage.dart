@@ -4,7 +4,7 @@ class LocalStorageService {
   LocalStorageService._();
   static final LocalStorageService instance = LocalStorageService._();
 
-  static const _channel = MethodChannel('com.appruloft.pokemon_data_app/storage');
+  static const _channel = MethodChannel('com.appruloft.pocket_zoo/storage');
 
   Future<Set<String>> getFavorites() async {
     try {
