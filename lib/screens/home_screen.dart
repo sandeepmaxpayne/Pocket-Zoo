@@ -4,6 +4,7 @@ import '../models/species.dart';
 import '../services/local_storage.dart';
 import '../widgets/species_art.dart';
 import 'compare_screen.dart';
+import 'privacy_policy_screen.dart';
 import 'quiz_screen.dart';
 import 'species_detail_screen.dart';
 
@@ -582,7 +583,8 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: const Color(0xFF0F2E2A),
         title: const Text('About Pocket Zoo', style: TextStyle(fontFamily: 'Courgette', color: Colors.white)),
         content: Text(
-          'Version 3.0.0\n\n'
+          'Version 3.0.0\n'
+          'Developer: Sandeep Dutta (AppRuLoft)\n\n'
           '• ${kAllSpecies.length} curated wildlife species across ${SpeciesCategory.values.length} taxonomic groups\n'
           '• Interactive species comparison & Field Ranger Quiz\n'
           '• 100% offline — zero ads, zero trackers, zero data collection\n'
@@ -591,6 +593,15 @@ class _HomeScreenState extends State<HomeScreen> {
           style: const TextStyle(color: Colors.white70, height: 1.45),
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PrivacyPolicyScreen()),
+              );
+            },
+            child: const Text('Privacy Policy', style: TextStyle(color: Color(0xFF2EC4B6))),
+          ),
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
         ],
       ),
